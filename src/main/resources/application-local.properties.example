@@ -1,11 +1,14 @@
-# Include local configuration file that contains sensitive data
-spring.profiles.active=local
+# Template for application-local.properties
+# Copy this file to application-local.properties and fill in your actual values.
+# This local file is ignored by Git.
 
-# MongoDB Configuration placeholder - actual URI in application-local.properties
-spring.data.mongodb.uri=${MONGODB_URI:mongodb://localhost:27017/studencollabfin}
+# Database Configuration
+spring.data.mongodb.uri=mongodb://localhost:27017/studencollabfin
 
-# LinkedIn OAuth2 Configuration - credentials in application-local.properties
+# --- LinkedIn OAuth2 Client Configuration ---
 spring.security.oauth2.client.registration.linkedin.provider=linkedin
+spring.security.oauth2.client.registration.linkedin.client-id=YOUR_LINKEDIN_CLIENT_ID
+spring.security.oauth2.client.registration.linkedin.client-secret=YOUR_LINKEDIN_CLIENT_SECRET
 spring.security.oauth2.client.registration.linkedin.scope=openid,profile,email
 spring.security.oauth2.client.registration.linkedin.redirect-uri=http://localhost:8080/login/oauth2/code/linkedin
 spring.security.oauth2.client.registration.linkedin.authorization-grant-type=authorization_code
